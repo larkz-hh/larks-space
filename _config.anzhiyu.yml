@@ -70,7 +70,7 @@ social:
 
 # 作者卡片 状态
 author_status:
-  enable: false
+  enable: true
   # 可以是任何图片，建议放表情包或者emoji图片，效果都很好，[表情包速查](https://emotion.xiaokang.me/)
   statusImg: "https://bu.dusays.com/2023/08/24/64e6ce9c507bb.png"
   skills:
@@ -1048,7 +1048,7 @@ home_top:
   enable: true # 开关
   timemode: date #date/updated
   title: 移动开发
-  subTitle: Android · Flutter · HarmonyOS
+  subTitle: Android · Flutter · 日常
   siteText: larkzhh.com
   category:
     - name: Android
@@ -1061,22 +1061,7 @@ home_top:
       shadow: var(--anzhiyu-shadow-blue)
       class: blue
       icon: anzhiyu-icon-dove
-    - name: Harmony
-      path: /categories/HarmonyOS/
-      shadow: var(--anzhiyu-shadow-red)
-      class: red
-      icon: anzhiyu-icon-fire
-    - name: CS
-      path: /categories/CS/
-      shadow: var(--anzhiyu-shadow-yellow)
-      class: yellow
-      icon: anzhiyu-icon-book
-    - name: Misc
-      path: /categories/Misc/
-      shadow: var(--anzhiyu-shadow-white)
-      class: white
-      icon: anzhiyu-icon-shoe-prints1
-    - name: Daily
+    - name: 日常
       path: /categories/Daily/
       shadow: var(--anzhiyu-shadow-red)
       class: pink
