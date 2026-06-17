@@ -1048,26 +1048,41 @@ css_prefix: true
 home_top:
   enable: true # 开关
   timemode: date #date/updated
-  title: 生活明朗
-  subTitle: 万物可爱。
-  siteText: anheyu.com
+  title: 移动开发
+  subTitle: Android · Flutter · HarmonyOS
+  siteText: larkzhh.com
   category:
-    - name: 前端
-      path: /categories/前端开发/
+    - name: Android
+      path: /categories/Android/
+      shadow: var(--anzhiyu-shadow-green)
+      class: green
+      icon: anzhiyu-icon-android
+    - name: Flutter
+      path: /categories/Flutter/
       shadow: var(--anzhiyu-shadow-blue)
       class: blue
       icon: anzhiyu-icon-dove
-    - name: 大学
-      path: /categories/大学生涯/
+    - name: Harmony
+      path: /categories/HarmonyOS/
       shadow: var(--anzhiyu-shadow-red)
       class: red
       icon: anzhiyu-icon-fire
-    - name: 生活
-      path: /categories/生活日常/
-      shadow: var(--anzhiyu-shadow-green)
-      class: green
+    - name: CS
+      path: /categories/CS/
+      shadow: var(--anzhiyu-shadow-yellow)
+      class: yellow
       icon: anzhiyu-icon-book
-  default_descr: 再怎么看我也不知道怎么描述它的啦！
+    - name: Misc
+      path: /categories/Misc/
+      shadow: var(--anzhiyu-shadow-white)
+      class: white
+      icon: anzhiyu-icon-shoe-prints1
+    - name: Daily
+      path: /categories/Daily/
+      shadow: var(--anzhiyu-shadow-red)
+      class: pink
+      icon: anzhiyu-icon-lightbulb
+  default_descr: 一个移动端开发的碎碎念~
   swiper:
     enable: false
     swiper_css: https://npm.elemecdn.com/anzhiyu-theme-static@1.0.0/swiper/swiper.min.css #swiper css依赖
@@ -1248,7 +1263,7 @@ dynamicEffect:
 inject:
   head:
     # 自定义css
-    # - <link rel="stylesheet" href="/css/custom.css" media="defer" onload="this.media='all'">
+    - <link rel="stylesheet" href="/css/custom.css" media="defer" onload="this.media='all'">
 
   bottom:
     # 自定义js
