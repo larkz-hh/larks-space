@@ -1,0 +1,82 @@
+- name: larkz-hh
+  subtitle: Android · Flutter · 日常
+  avatarImg: /img/avatar.jpg
+  description: 柠月如风，知希之贵
+  helloAbout: "Hello! Welcome to my blog."
+  avatarSkills:
+    left:
+      - 🚀 开发者
+    right:
+      - 📱 移动端
+  skillsTips:
+    tips: 技能
+    title: 技术与工具
+  careers:
+    tips: 经历
+    title: 职业经历
+    list:
+      - color: "#357ef5"
+        desc: 移动端开发工程师
+    img:
+  abtsiteTips:
+    tips: 关于本站
+    title1: 记录
+    title2: 分享
+    word:
+      - 技术
+      - 生活
+      - 成长
+      - 日常
+      - 思考
+      - 碎碎念
+  statistic:
+    cover:
+    link: /
+    text: 查看更多
+  map:
+    background:
+    backgroundDark:
+    title: 当前所在地
+    StrengthenTitle: 中国
+  selfInfo:
+    selfInfoTips1: 至今
+    selfInfoContentYear: 20
+    selfInfoTips2: 来自
+    selfInfoContent2: 中国
+    selfInfoTips3: 职业
+    selfInfoContent3: 开发者
+  personalities:
+    author_name: larkz-hh
+    personality_type:
+    photo_url:
+    personality_img:
+    name_url:
+    personality_type_color: "#ac899c"
+  maxim:
+    maxim_tips: 座右铭
+    maxim_top: 保持热爱
+    maxim_bottom: 奔赴山海
+  buff:
+    buff_tips: 关于
+    buff_top:
+    buff_bottom: 一个简单的开发者博客
+  game:
+    game_tips: 游戏
+    game_title:
+    game_uid:
+    game_bg:
+  comic:
+    comic_tips: 追番
+    comic_title:
+    comic_list: []
+  music:
+    music_tips: 音乐
+    music_title: 听听音乐
+    music_link: /music/
+    music_bg:
+  like:
+    like_tips: 喜欢
+    like_title:
+    like_bottom:
+    like_bg:
+  reward_list: []

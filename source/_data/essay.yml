@@ -1,0 +1,11 @@
+- title: 闲言碎语
+  subTitle: 日常碎碎念
+  tips: 想法、灵感、日常记录
+  buttonLink: /
+  buttonText: 返回首页
+  limit: 10
+  essay_list:
+    - content: 博客搭建完成，开始记录！
+      date: 2026-06-17
+    - content: Hello World~
+      date: 2026-06-16
