@@ -1,3 +1,7 @@
+deploy.bat
+deploy.ps1
+source/img/qrcode-alipay.png
+source/img/qrcode-wechat.png
 .DS_Store
 Thumbs.db
 db.json
