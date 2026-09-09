@@ -1,25 +1,32 @@
 - name: larkz-hh
-  subtitle: Android · Flutter · 日常
+  subtitle: 
   avatarImg: /img/avatar.jpg
   description: 柠月如风，知希之贵
-  helloAbout: "Hello! Welcome to my blog."
+  helloAbout: "巴虺注視"
   avatarSkills:
     left:
-      - 🚀 开发者
+      - 🚀 软件开发者
+      - 📱 APP 开发
+      - 
     right:
-      - 📱 移动端
+      - 入为什么要活着
+      - 我去？诗人？
   skillsTips:
     tips: 技能
     title: 技术与工具
   careers:
-    tips: 经历
-    title: 职业经历
+    tips: 生涯
+    title: 历劫不知身是客
     list:
+      - color: "#000000"
+        desc: 过去
       - color: "#357ef5"
-        desc: 移动端开发工程师
-    img:
-  abtsiteTips:
-    tips: 关于本站
+        desc: 现在：苦逼大学生
+      - color: "#e53935"
+        desc: 未来
+    img: /img/bg.jpg
+  aboutsiteTips:
+    tips: 热爱
     title1: 记录
     title2: 分享
     word:
@@ -30,53 +37,68 @@
       - 思考
       - 碎碎念
   statistic:
-    cover:
+    cover: /img/statistic.jpg
     link: /
     text: 查看更多
   map:
-    background:
-    backgroundDark:
+    background: /img/bai.jpg
+    backgroundDark: /img/bai.jpg
     title: 当前所在地
-    StrengthenTitle: 中国
+    StrengthenTitle: 白玉京
   selfInfo:
-    selfInfoTips1: 至今
-    selfInfoContentYear: 20
-    selfInfoTips2: 来自
-    selfInfoContent2: 中国
-    selfInfoTips3: 职业
-    selfInfoContent3: 开发者
+    selfInfoTips1: 诞于
+    selfInfoContentYear: 1999
+    selfInfoTips2: 专业
+    selfInfoContent2: 计科
+    selfInfoTips3: 身份
+    selfInfoContent3: 出门在外自己给的
   personalities:
-    author_name: larkz-hh
-    personality_type:
-    photo_url:
-    personality_img:
-    name_url:
+    author_name: INFJ
+    personality_type: 提倡者
+    photo_url: /img/default.jpg
+    personality_img: /img/INFJ.webp
+    name_url: https://www.16personalities.com/ch/infj-%E4%BA%BA%E6%A0%BC
     personality_type_color: "#ac899c"
   maxim:
-    maxim_tips: 座右铭
-    maxim_top: 保持热爱
-    maxim_bottom: 奔赴山海
+    maxim_tips: maxim
+    maxim_top: 不以物喜
+    maxim_bottom: 不以己悲
   buff:
-    buff_tips: 关于
-    buff_top:
-    buff_bottom: 一个简单的开发者博客
+    buff_tips: 特长
+    buff_top: 吃饭、睡觉、胡思乱想
+    buff_bottom: 漫无目的地跑步
   game:
     game_tips: 游戏
-    game_title:
-    game_uid:
-    game_bg:
+    game_title: 约战：精灵再临
+    game_uid:  ヾ(≧▽≦*)o
+    game_bg: /img/game.jpg
   comic:
     comic_tips: 追番
-    comic_title:
-    comic_list: []
+    comic_title: 其实是约战 1-5  
+    comic_list:
+      - name: 约会大作战
+        href: https://www.bilibili.com/bangumi/play/ss41432?spm_id_from=333.337.0.0
+        cover: https://imgcn4.bgmbk.tv/file/bk/978/1a3c5785533c1397154de68eda132ed5.webp
+      - name: 葬送的芙莉莲
+        href: https://www.bilibili.com/bangumi/play/ss46089?spm_id_from=333.337.0.0
+        cover: https://imgcn3.bgmbk.tv/file/bk/4222/d67a6bc1d9bccdd8e00407cca25ab469.webp
+      - name: BEASTARS
+        href: https://www.bilibili.com/bangumi/play/ss36131?spm_id_from=333.337.0.0
+        cover: https://imgcn3.bgmbk.tv/file/bk/1797/699c67ee42ab95aa803decbaaa5b2bf5.webp
+      - name: 我推的孩子
+        href: https://search.bilibili.com/bangumi?keyword=我推的孩子
+        cover: https://imgcn4.bgmbk.tv/file/bk/323/524b08f360e53ece6d4c68f74f77194b.webp
+      - name: 冰菓
+        href: https://www.bilibili.com/bangumi/play/ep84776?from_spmid=666.19.0.0
+        cover: https://imgcn3.bgmbk.tv/file/bk/4132/f6b85e3cf5300e19d2dee0e489160345.webp
+
   music:
-    music_tips: 音乐
-    music_title: 听听音乐
+    music_tips: 音乐偏好
+    music_title: 流行乐、日语、古风
     music_link: /music/
-    music_bg:
+    music_bg: /img/music.jpg
   like:
     like_tips: 喜欢
-    like_title:
-    like_bottom:
-    like_bg:
-  reward_list: []
+    like_title: Reading
+    like_bottom: 文学社科
+    like_bg: /img/book.jpg
