@@ -14,7 +14,7 @@ menu:
   #   小空调: /air-conditioner/ || anzhiyu-icon-fan
 
   关于:
-    # 关于本人: /about/ || anzhiyu-icon-paper-plane
+    关于本人: /about/ || anzhiyu-icon-paper-plane
     # 闲言碎语: /essay/ || anzhiyu-icon-lightbulb
     随便逛逛: javascript:toRandomPost() || anzhiyu-icon-shoe-prints1
 
@@ -24,11 +24,14 @@ nav:
   travelling: true
   clock: false
   menu:
-    - title: 网页
+    - title: 友情链接
       item:
-        - name: 博客
-          link: https://hexo.anheyu.com/
-          icon: /img/favicon.ico
+        - name: 乐乐的博客
+          link: https://junbobd.github.io/
+          icon: /img/le.jpg
+        # - name: 古老🀄的博客
+        #   link: https://yesterdaylz.github.io/
+        #   icon: /img/favicon.ico
     # - title: 项目
     #   item:
     #     - name: 安知鱼图床
@@ -703,9 +706,9 @@ activate_power_mode:
 
 # Mouse click effects: fireworks (鼠标点击效果: 烟火特效)
 fireworks:
-  enable: false
+  enable: true
   zIndex: 9999 # -1 or 9999
-  mobile: false
+  mobile: true
 
 # Mouse click effects: Heart symbol (鼠标点击效果: 爱心)
 click_heart:
@@ -725,7 +728,7 @@ ClickShowText:
 
 # Default display mode (网站默认的显示模式)
 # light (default) / dark
-display_mode: light
+display_mode: dark
 
 # Beautify (美化页面显示)
 beautify:
@@ -919,7 +922,7 @@ darkmode:
   # autoChangeMode: 1  Following System Settings, if the system doesn't support dark mode, it will switch dark mode between 6 pm to 6 am
   # autoChangeMode: 2  Switch dark mode between 6 pm to 6 am
   # autoChangeMode: false
-  autoChangeMode: 1
+  autoChangeMode: false
   start: # 8
   end: # 22
 
@@ -1070,10 +1073,12 @@ home_top:
     swiper_css: https://npm.elemecdn.com/anzhiyu-theme-static@1.0.0/swiper/swiper.min.css #swiper css依赖
     swiper_js: https://npm.elemecdn.com/anzhiyu-theme-static@1.0.0/swiper/swiper.min.js #swiper js依赖
   banner:
-    tips: 新品主题
-    title: Theme-AnZhiYu
-    image: https://bu.dusays.com/2023/05/13/645fa3cf90d70.webp
-    link: https://docs.anheyu.com/
+    tips: # 新品主题
+    title: 当时只道是寻常
+    image: /img/bg.jpg
+    link: https://github.com/yesterdaylz
+    # image: https://bu.dusays.com/2023/05/13/645fa3cf90d70.webp
+    #link: https://docs.anheyu.com/
 
 # 朋友圈配置
 friends_vue:
@@ -1097,8 +1102,8 @@ console:
 
 # 51a统计配置
 LA:
-  enable: false
-  ck:
+  enable: true
+  ck: "3QRHXcHszsiXBRBU"
   LingQueMonitorID:
 
 # Umami 统计配置（关于页面访问统计卡片）
@@ -1115,8 +1120,8 @@ umami:
 # 标签卖萌
 diytitle:
   enable: true
-  leaveTitle: w(ﾟДﾟ)w 不要走！再看看嘛！
-  backTitle: ♪(^∇^*)欢迎肥来！
+  leaveTitle: w(ﾟДﾟ)w 明年春草绿
+  backTitle: ♪(^∇^*)有朋自远方来
 
 # 留言弹幕配置
 comment_barrage_config:
@@ -1135,10 +1140,10 @@ comment_barrage_config:
 nav_music:
   enable: true
   console_widescreen_music: false # 宽屏状态控制台显示音乐而不是标签 enable为true 控制台依然会显示
-  id: 8152976493
+  id: 18112528698
   server: netease
   volume: 0.7 # 默认音量
-  all_playlist: https://y.qq.com/n/ryqq/playlist/8802438608
+  all_playlist: https://music.163.com/playlist?id=18112528698
 
 # 路径为 /music 的音乐页面默认加载的歌单 1. nav_music 2. custom
 music_page_default: nav_music
