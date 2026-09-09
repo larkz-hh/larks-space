@@ -1,0 +1,6 @@
+# 部署脚本：复制本文件为 deploy.ps1 后使用
+# 将 user@your-server:/var/www/blog/ 改为你的服务器地址（需 SSH 免密）
+
+hexo clean
+if ($?) { hexo generate }
+if ($?) { scp -r public/* user@your-server:/var/www/blog/ }

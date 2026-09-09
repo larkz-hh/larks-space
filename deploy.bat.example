@@ -1,0 +1,3 @@
+@echo off
+rem 部署脚本：复制本文件为 deploy.bat，将 user@your-server:/var/www/blog/ 改为你的服务器地址
+hexo clean && hexo generate && scp -r public\* user@your-server:/var/www/blog/
