@@ -1,0 +1,43 @@
+- creativity_list:
+    - name: Android
+      icon: https://cdn.simpleicons.org/android/ffffff
+      color: "#3ddc84"
+    - name: Flutter
+      icon: https://cdn.simpleicons.org/flutter/ffffff
+      color: "#02569b"
+    - name: HarmonyOS
+      icon: https://cdn.simpleicons.org/harmonyos/ffffff
+      color: "#ff6600"
+    - name: Kotlin
+      icon: https://cdn.simpleicons.org/kotlin/ffffff
+      color: "#7f52ff"
+    - name: Dart
+      icon: https://cdn.simpleicons.org/dart/ffffff
+      color: "#0175c2"
+    - name: Java
+      icon: https://cdn.simpleicons.org/openjdk/ffffff
+      color: "#f89820"
+    - name: Python
+      icon: https://cdn.simpleicons.org/python/ffffff
+      color: "#3776ab"
+    - name: C
+      icon: https://cdn.simpleicons.org/c/ffffff
+      color: "#a8b9cc"
+    - name: HTML
+      icon: https://cdn.simpleicons.org/html5/ffffff
+      color: "#e34f26"
+    - name: CSS
+      icon: https://cdn.simpleicons.org/css/ffffff
+      color: "#1572b6"
+    - name: JavaScript
+      icon: https://cdn.simpleicons.org/javascript/ffffff
+      color: "#f7df1e"
+    - name: Git
+      icon: https://cdn.simpleicons.org/git/ffffff
+      color: "#f05032"
+    - name: MySQL
+      icon: https://cdn.simpleicons.org/mysql/ffffff
+      color: "#4479a1"
+    - name: Docker
+      icon: https://cdn.simpleicons.org/docker/ffffff
+      color: "#2496ed"
