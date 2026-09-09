@@ -11,3 +11,9 @@ public/
 .deploy*/
 _multiconfig.yml
 themes/
+
+# 个人内容：图片与文章文件夹（暂不发布；开放上传时删除下面两行即可）
+source/img/
+source/_posts/
+# 历史清理备份（可删除）
+*.bundle
