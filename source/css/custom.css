@@ -1,3 +1,6 @@
+/* Copyright (c) 2026 larkz-hh
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
 /* 首页分类卡片补充颜色 */
 a.categoryButton.yellow {
   background: linear-gradient(to right, #f0a500, #f7d44a);
@@ -25,8 +28,7 @@ a.categoryButton.pink {
   background-size: 200%;
 }
 
-/* ========== 无封面卡片：浅色模式背景适配 ========== */
-/* 白天模式把黑色背景换成浅灰，白色文字换成深色 */
+/* 无封面卡片浅色模式背景适配*/
 [data-theme="light"] #pagination .prev-post.no-cover > a,
 [data-theme="light"] #pagination .next-post.no-cover > a,
 [data-theme="light"] .relatedPosts-list > div.no-cover {
@@ -42,7 +44,7 @@ a.categoryButton.pink {
   color: #555 !important;
 }
 
-/* ========== 关于页面 hello-about 眼球跟随色彩自定义 ========== */
+/* 关于页面 hello-about 眼球自定义  */
 .hello-about .shapes {
   background: #5a0000;
 }

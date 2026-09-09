@@ -1,3 +1,5 @@
+// Copyright (c) 2026 larkz-hh
+// SPDX-License-Identifier: GPL-3.0-or-later
 /**
  * Fix related posts — don't show cover img when no cover is set
  * Re-registers the helper after theme scripts load
@@ -55,10 +57,10 @@ hexo.extend.filter.register('before_generate', () => {
         const hasCover = cover && cover !== false
         const title = this.escape_html(relatedPosts[i].title)
 
-        // 没有封面时加 no-cover 类，方便浅色模式下调整背景和文字颜色
+        // 没有封面时加 no-cover 类，浅色模式调整背景和文字颜色
         result += `<div${hasCover ? '' : ' class="no-cover"'}><a href="${this.url_for(relatedPosts[i].path)}" title="${title}">`
 
-        // 只有设置了封面才显示图片，不用 randomcover 做 fallback
+        // 设置了封面显示图片，不用 randomcover 来做 fallback
         if (hasCover) {
           result += `<img class="cover" src="${this.url_for(cover)}" alt="cover">`
         }

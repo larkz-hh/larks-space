@@ -1,3 +1,5 @@
+# Copyright (c) 2026 larkz-hh
+# SPDX-License-Identifier: GPL-3.0-or-later
 menu:
   # 文章:
   #   隧道: /archives/ || anzhiyu-icon-box-archive
@@ -647,7 +649,7 @@ h2Divider: false
 table_interlaced_discoloration: false
 
 # 首页双栏显示
-article_double_row: true
+article_double_row: false
 
 # The top_img settings of home page
 # default: top img - full screen, site info - middle (默认top_img全屏，site_info在中间)
@@ -1250,11 +1252,146 @@ dynamicEffect:
 inject:
   head:
     # 自定义css
+    - <link rel="stylesheet" href="/css/post-tree.css">
     - <link rel="stylesheet" href="/css/custom.css" media="defer" onload="this.media='all'">
 
   bottom:
-    # 自定义js
-    # - <script src="/js/xxx"></script>
+    # 自定义js（目录抽屉、文章页左目录，搜索复用主题全文搜索：内联执行，PJAX 后自动重建）
+    - |
+      <script>
+      (function () {
+        var ROOT = '/';
+        var tree = null;
+        function esc(s) { var d = document.createElement('div'); d.textContent = (s == null ? '' : s); return d.innerHTML; }
+        function ulHtml(n) {
+          var h = '';
+          (n.children || []).forEach(function (c) {
+            h += '<li class="pt-dir"><div class="pt-dir-head"><span class="pt-arrow">&#9656;</span><span>' + esc(c.name) + '</span></div><ul class="pt-ul">' + ulHtml(c) + '</ul></li>';
+          });
+          (n.posts || []).forEach(function (p) {
+            h += '<li class="pt-post"><a href="' + ROOT + p.path + '">' + esc(p.title) + '</a></li>';
+          });
+          return h;
+        }
+        function bindClicks(root) {
+          root.querySelectorAll('.pt-dir-head').forEach(function (head) {
+            head.addEventListener('click', function () { head.parentElement.classList.toggle('open'); });
+          });
+        }
+        function renderPanel(id) {
+          var body = id === 'pt-rail' ? document.querySelector('#pt-rail .pt-rail-body') : document.querySelector('#post-tree .pt-body');
+          if (!body) return;
+          if (!tree) { body.innerHTML = ''; return; }
+          body.innerHTML = '<ul class="pt-ul">' + ulHtml(tree) + '</ul>';
+          bindClicks(body);
+        }
+        function openDrawer() { document.body.classList.add('pt-open'); var d = document.getElementById('post-tree'); if (d) d.classList.add('open'); }
+        function closeDrawer() { document.body.classList.remove('pt-open'); var d = document.getElementById('post-tree'); if (d) d.classList.remove('open'); }
+        function launchThemeSearch(initVal) {
+          var btn = document.querySelector('#search-button > .search');
+          if (!btn) return;
+          btn.click();
+          setTimeout(function () {
+            var inp = document.querySelector('#local-search-input input');
+            if (!inp) return;
+            if (initVal) {
+              inp.value = initVal;
+              inp.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            inp.focus();
+          }, 200);
+        }
+        function bindSearchInput(input) {
+          input.addEventListener('focus', function () {
+            if (!this.dataset.done) { this.dataset.done = '1'; launchThemeSearch(this.value); }
+          });
+          input.addEventListener('input', function () {
+            if (!this.dataset.done && this.value.trim()) { this.dataset.done = '1'; launchThemeSearch(this.value); }
+          });
+        }
+        function ensureBase() {
+          if (document.getElementById('pt-toggle-btn')) return;
+          var btn = document.createElement('button');
+          btn.type = 'button'; btn.id = 'pt-toggle-btn'; btn.className = 'pt-toggle-btn';
+          btn.setAttribute('aria-label', 'menu'); btn.innerHTML = '&#9776;';
+          btn.addEventListener('click', openDrawer);
+          document.body.appendChild(btn);
+          var drawer = document.createElement('aside');
+          drawer.id = 'post-tree';
+          drawer.innerHTML = '<div class="pt-head"><span class="pt-title">目录</span><button class="pt-close" type="button" aria-label="close">&#10005;</button></div>' +
+            '<div class="pt-search"><input id="pt-drawer-search" type="search" placeholder="搜索..." autocomplete="off" /></div>' +
+            '<div class="pt-body"></div>';
+          drawer.querySelector('.pt-close').addEventListener('click', closeDrawer);
+          bindSearchInput(drawer.querySelector('#pt-drawer-search'));
+          document.body.appendChild(drawer);
+          var mask = document.createElement('div');
+          mask.id = 'pt-mask';
+          mask.addEventListener('click', closeDrawer);
+          document.body.appendChild(mask);
+        }
+        function scrollY() { return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0; }
+        function isPostPage() { return document.body.getAttribute('data-type') === 'post'; }
+        var heroBottom = null;
+        function measureTop() {
+          var lay = document.querySelector('.layout');
+          if (!lay) { heroBottom = null; return; }
+          heroBottom = Math.round(lay.getBoundingClientRect().top + scrollY());
+        }
+        function applyTop() {
+          var rail = document.getElementById('pt-rail');
+          if (!rail) return;
+          if (heroBottom == null) { rail.style.top = '64px'; return; }
+          // 正文起点之前：树跟着内容起点往下走（不盖封面）；滚过起点后：吸顶固定在 64px
+          var top = Math.max(64, heroBottom - scrollY());
+          rail.style.top = top + 'px';
+        }
+        var rafPending = false;
+        function onScrollApply() {
+          if (rafPending) return;
+          rafPending = true;
+          requestAnimationFrame(function () { rafPending = false; applyTop(); });
+        }
+        function ensureRail() {
+          var isPost = isPostPage();
+          var rail = document.getElementById('pt-rail');
+          if (isPost) {
+            if (!rail) {
+              rail = document.createElement('aside');
+              rail.id = 'pt-rail';
+              rail.innerHTML = '<div class="pt-rail-head"><span>目录</span><input id="pt-rail-search" type="search" placeholder="搜索..." autocomplete="off" /></div><div class="pt-rail-body"></div>';
+              bindSearchInput(rail.querySelector('#pt-rail-search'));
+              document.body.appendChild(rail);
+            }
+            measureTop();
+            applyTop();
+            renderPanel('pt-rail');
+          } else if (rail) {
+            rail.parentNode.removeChild(rail);
+          }
+        }
+        function loadTree() {
+          fetch(ROOT + 'posttree.json').then(function (r) { return r.json(); }).then(function (j) {
+            tree = j; renderPanel('post-tree'); renderPanel('pt-rail');
+          }).catch(function () {});
+        }
+        function boot() { ensureBase(); ensureRail(); loadTree(); }
+        function re() {
+          ensureBase();
+          ensureRail();
+          measureTop();
+          applyTop();
+          renderPanel('post-tree');
+          renderPanel('pt-rail');
+        }
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+        window.addEventListener('load', function () { measureTop(); applyTop(); });
+        window.addEventListener('resize', function () { measureTop(); applyTop(); });
+        window.addEventListener('scroll', onScrollApply, { passive: true });
+        if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
+        document.addEventListener('pjax:complete', re);
+        window.addEventListener('pjax:complete', re);
+      })();
+      </script>
 
 # CDN
 # Don't modify the following settings unless you know how they work
