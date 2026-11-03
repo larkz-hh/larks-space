@@ -1260,6 +1260,7 @@ inject:
     - <link rel="stylesheet" href="/css/custom.css" media="defer" onload="this.media='all'">
     - <link rel="stylesheet" href="/css/command-palette.css">
     - <link rel="stylesheet" href="/css/tools.css">
+    - <link rel="stylesheet" href="/css/reading-history.css">
     # PWA service worker 注册
     - |
       <script>
@@ -1274,6 +1275,7 @@ inject:
     # 命令面板与工具箱
     - <script src="/js/command-palette.js" defer></script>
     - <script src="/js/tools.js" defer></script>
+    - <script src="/js/reading-history.js" defer></script>
     # 自定义js（目录抽屉、文章页左目录，搜索复用主题全文搜索：内联执行，PJAX 后自动重建）
     - |
       <script>
