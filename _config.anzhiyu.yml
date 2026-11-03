@@ -1315,12 +1315,21 @@ inject:
             inp.focus();
           }, 200);
         }
+        function isSearchOpen() {
+          var d = document.querySelector('#local-search .search-dialog');
+          return !!(d && window.getComputedStyle(d).display !== 'none');
+        }
         function bindSearchInput(input) {
-          input.addEventListener('focus', function () {
-            if (!this.dataset.done) { this.dataset.done = '1'; launchThemeSearch(this.value); }
-          });
+          function openOnce() {
+            if (isSearchOpen()) return;
+            launchThemeSearch(input.value);
+          }
+          input.addEventListener('focus', openOnce);
+          input.addEventListener('click', openOnce);
           input.addEventListener('input', function () {
-            if (!this.dataset.done && this.value.trim()) { this.dataset.done = '1'; launchThemeSearch(this.value); }
+            if (!isSearchOpen()) { launchThemeSearch(input.value); return; }
+            var inp = document.querySelector('#local-search-input input');
+            if (inp) { inp.value = input.value; inp.dispatchEvent(new Event('input', { bubbles: true })); }
           });
         }
         function ensureBase() {
