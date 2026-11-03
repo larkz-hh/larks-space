@@ -63,6 +63,10 @@ index_generator:
   path: ''
   per_page: 10
   order_by: -date
+  # 首页列表不显示这些分类（或 source/_posts 下的同名目录）里的文章
+  # 由 scripts/generator/index_filter.js 读取；归档、分类、标签、搜索不受影响
+  exclude_categories:
+    - 杂谈
 
 # Category & Tag
 default_category: uncategorized

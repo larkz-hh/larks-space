@@ -65,3 +65,208 @@ a.categoryButton.pink {
 .author-content-item.careers .author-content-img {
   opacity: 0.7;
 }
+
+/* 加粗文字只加粗，颜色跟随正文 */
+#article-container b,
+#article-container strong {
+  color: inherit;
+}
+
+/* ========== 正文列表符号配色：跟随正文，白天黑色、夜间白色 ========== */
+/* 无序列表小圆点（主题默认用 --anzhiyu-lighttext，深色模式会变黄） */
+#article-container ul > li:not(.tab)::before {
+  border-color: var(--anzhiyu-fontcolor);
+  background: var(--anzhiyu-fontcolor);
+}
+/* 有序列表数字圆点（主题默认用 --anzhiyu-main，深色模式同样偏黄） */
+#article-container ol > li::before {
+  background: var(--anzhiyu-fontcolor);
+  color: var(--anzhiyu-background);
+}
+/* 圆点悬停时也保持中性色，不再变主题色 */
+#article-container ul > li:not(.tab):hover::before {
+  border-color: var(--anzhiyu-fontcolor);
+  background: var(--anzhiyu-fontcolor);
+}
+
+/* ========== 代码块：去掉顶部工具条，复制按钮与行号悬停才出现 ========== */
+/* 把 .highlight-tools 从顶部横条改成右上角悬浮按钮组，默认隐藏 */
+#article-container figure.highlight .highlight-tools {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  left: auto;
+  display: flex;
+  align-items: center;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 3;
+}
+#article-container figure.highlight:hover .highlight-tools {
+  opacity: 1;
+  pointer-events: auto;
+}
+/* 去掉 Mac 三色圆点、语言标签和收起箭头 */
+#article-container figure.highlight .highlight-tools::after,
+#article-container figure.highlight .highlight-tools .code-lang,
+#article-container figure.highlight .highlight-tools .expand {
+  display: none;
+}
+/* 复制图标：小圆角按钮，悬停变亮 */
+#article-container figure.highlight .highlight-tools .copy-button {
+  position: static;
+  right: auto;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c9d1d9;
+  transition: background 0.2s, color 0.2s;
+}
+#article-container figure.highlight .highlight-tools .copy-button:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+/* 复制成功提示放在按钮左侧 */
+#article-container figure.highlight .highlight-tools .copy-notice {
+  position: absolute;
+  right: 100%;
+  margin-right: 8px;
+  color: #fff;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+/* 左侧行号：占位不变，数字默认隐藏，悬停代码块时淡入 */
+#article-container figure.highlight .gutter {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+#article-container figure.highlight:hover .gutter {
+  opacity: 1;
+}
+/* 行号列不再带渐变底色，隐藏时与代码区融为一体 */
+#article-container figure.highlight .gutter pre {
+  background: transparent;
+}
+/* 触屏设备没有 hover，复制按钮常显 */
+@media (hover: none) {
+  #article-container figure.highlight .highlight-tools {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #article-container figure.highlight .gutter {
+    opacity: 1;
+  }
+}
+
+/* ========== 代码块配色（Night Owl / Night Owl Light 双主题） ========== */
+[data-theme="light"] {
+  --hl-bg: #23262f;
+  --hl-color: #403f53;
+  --hlnumber-bg: #23262f;
+  --hlnumber-color: #63798b;
+}
+[data-theme="dark"] {
+  --hl-bg: #23262f;
+  --hl-color: #d6deeb;
+  --hlnumber-bg: #23262f;
+  --hlnumber-color: #63798b;
+}
+#article-container figure.highlight,
+#article-container figure.highlight pre,
+#article-container figure.highlight code {
+  color: var(--hl-color);
+}
+
+/* 深色模式 token */
+[data-theme="dark"] #article-container figure.highlight .comment,
+[data-theme="dark"] #article-container figure.highlight .quote,
+[data-theme="dark"] #article-container figure.highlight .meta {
+  color: #919f9f;
+}
+[data-theme="dark"] #article-container figure.highlight .keyword,
+[data-theme="dark"] #article-container figure.highlight .built_in,
+[data-theme="dark"] #article-container figure.highlight .literal,
+[data-theme="dark"] #article-container figure.highlight .type,
+[data-theme="dark"] #article-container figure.highlight .selector-tag {
+  color: #c792ea;
+}
+[data-theme="dark"] #article-container figure.highlight .string,
+[data-theme="dark"] #article-container figure.highlight .meta-string,
+[data-theme="dark"] #article-container figure.highlight .regexp {
+  color: #ecc48d;
+}
+[data-theme="dark"] #article-container figure.highlight .number,
+[data-theme="dark"] #article-container figure.highlight .symbol,
+[data-theme="dark"] #article-container figure.highlight .bullet {
+  color: #f78c6c;
+}
+[data-theme="dark"] #article-container figure.highlight .title,
+[data-theme="dark"] #article-container figure.highlight .function,
+[data-theme="dark"] #article-container figure.highlight .section,
+[data-theme="dark"] #article-container figure.highlight .name,
+[data-theme="dark"] #article-container figure.highlight .tag {
+  color: #82aaff;
+}
+[data-theme="dark"] #article-container figure.highlight .variable,
+[data-theme="dark"] #article-container figure.highlight .template-variable,
+[data-theme="dark"] #article-container figure.highlight .attr,
+[data-theme="dark"] #article-container figure.highlight .attribute,
+[data-theme="dark"] #article-container figure.highlight .property,
+[data-theme="dark"] #article-container figure.highlight .params {
+  color: #c5e478;
+}
+[data-theme="dark"] #article-container figure.highlight .operator,
+[data-theme="dark"] #article-container figure.highlight .punctuation {
+  color: #7fdbca;
+}
+
+/* 浅色模式 token */
+[data-theme="light"] #article-container figure.highlight .comment,
+[data-theme="light"] #article-container figure.highlight .quote,
+[data-theme="light"] #article-container figure.highlight .meta {
+  color: #5d6376;
+}
+[data-theme="light"] #article-container figure.highlight .keyword,
+[data-theme="light"] #article-container figure.highlight .built_in,
+[data-theme="light"] #article-container figure.highlight .literal,
+[data-theme="light"] #article-container figure.highlight .type,
+[data-theme="light"] #article-container figure.highlight .selector-tag {
+  color: #8844ae;
+}
+[data-theme="light"] #article-container figure.highlight .string,
+[data-theme="light"] #article-container figure.highlight .meta-string,
+[data-theme="light"] #article-container figure.highlight .regexp {
+  color: #984e4d;
+}
+[data-theme="light"] #article-container figure.highlight .number,
+[data-theme="light"] #article-container figure.highlight .symbol,
+[data-theme="light"] #article-container figure.highlight .bullet {
+  color: #aa0982;
+}
+[data-theme="light"] #article-container figure.highlight .title,
+[data-theme="light"] #article-container figure.highlight .function,
+[data-theme="light"] #article-container figure.highlight .section,
+[data-theme="light"] #article-container figure.highlight .name,
+[data-theme="light"] #article-container figure.highlight .tag {
+  color: #3b61b0;
+}
+[data-theme="light"] #article-container figure.highlight .variable,
+[data-theme="light"] #article-container figure.highlight .template-variable,
+[data-theme="light"] #article-container figure.highlight .attr,
+[data-theme="light"] #article-container figure.highlight .attribute,
+[data-theme="light"] #article-container figure.highlight .property,
+[data-theme="light"] #article-container figure.highlight .params {
+  color: #3b61b0;
+}
+[data-theme="light"] #article-container figure.highlight .operator,
+[data-theme="light"] #article-container figure.highlight .punctuation {
+  color: #096e72;
+}

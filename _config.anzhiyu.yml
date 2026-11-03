@@ -49,7 +49,7 @@ mourn:
 # Code Blocks (代码相关)
 # --------------------------------------
 
-highlight_theme: light #  darker / pale night / light / ocean / mac / mac light / false
+highlight_theme: mac #  darker / pale night / light / ocean / mac / mac light / false
 highlight_copy: true # copy button
 highlight_lang: true # show the code language
 highlight_shrink: false # true: shrink the code blocks / false: expand the code blocks | none: expand code blocks and hide the button
@@ -622,8 +622,8 @@ theme_color:
   link_color: "var(--anzhiyu-fontcolor)"
   meta_color: "var(--anzhiyu-fontcolor)"
   hr_color: "#4259ef23"
-  code_foreground: "#fff"
-  code_background: "var(--anzhiyu-code-stress)"
+  code_foreground: "var(--anzhiyu-fontcolor)"
+  code_background: "rgba(128, 128, 128, 0.16)"
   toc_color: "#425AEF"
   #   blockquote_padding_color: "#425AEF"
   #   blockquote_background_color: "#425AEF"
