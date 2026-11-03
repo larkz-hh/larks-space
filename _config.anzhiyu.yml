@@ -15,6 +15,10 @@ menu:
   #   相册集: /album/ || anzhiyu-icon-images
   #   小空调: /air-conditioner/ || anzhiyu-icon-fan
 
+  工具:
+    工具箱: /tools/
+    命令面板: javascript:__openCommandPalette()
+
   关于:
     关于本人: /about/ || anzhiyu-icon-paper-plane
     # 闲言碎语: /essay/ || anzhiyu-icon-lightbulb
