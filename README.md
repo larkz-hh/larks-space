@@ -34,6 +34,19 @@ hexo server                   # 本地预览 http://localhost:4000
 
 复制 `deploy.ps1.example` 为 `deploy.ps1`，将 `user@your-server:/var/www/blog/` 改为服务器地址后运行；也可使用 GitHub Pages、Vercel、Netlify 等。
 
+### 写完即发布（本地 watch 自动部署，推荐日常使用）
+
+写文章时双击运行 `auto-publish.bat`（或 `powershell -ExecutionPolicy Bypass -File auto-publish.ps1`），脚本常驻后台，之后**保存文章即自动发布**，无需再手动跑命令：
+
+- 监视 `source/`、`scripts/` 与根目录 `_config*.yml`，文件保存稳定约 2 秒后自动 `hexo generate` + `scp -r public/*` 上传（目标服务器与 `deploy.ps1` 一致，可在脚本开头参数调整）；
+- 草稿放 `source/_drafts/`（`hexo new draft "标题"`），保存**不会**触发发布；把文件移入 `source/_posts/` 即自动上线；
+- 发布日志实时写入 `auto-publish.log`；停止方式：在该窗口按 `Ctrl+C`，或双击 `stop-auto-publish.bat` 一键停止（它按锁文件里的 PID 精确结束该实例，不会影响其它窗口）；
+- 若已配置 SSH 免密可完全无人值守；否则发布时会弹出一次密码输入。
+
+首次使用建议先配置 **SSH 免密**（一次性，之后发布不再输密码）：双击 `setup-ssh-key.bat`。该脚本会为博客生成一把**专用部署密钥** `~/.ssh/id_ed25519_larkzhh_blog`——**不会读取、修改或上传你用于 GitHub 的 `id_ed25519`**。安装时按提示输入一次服务器 root 密码即可，密码不会被保存到任何文件，仅用于本次安装公钥。`auto-publish.ps1` 通过 `-i` + `IdentitiesOnly=yes` 只使用这把专用密钥，绝不会误用 GitHub 密钥。撤销方式：登录服务器删除 `/root/.ssh/authorized_keys` 中该公钥所在行。
+
+需要"清缓存后全量发布"时仍可用 `deploy.ps1` / `deploy.bat`。
+
 ## 目录结构
 
 ```

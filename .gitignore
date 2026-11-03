@@ -14,4 +14,14 @@ themes/
 
 source/img/
 source/_posts/
+source/_drafts/
 *.bundle
+
+# 自动发布 / SSH 免密脚本（含服务器地址，不进仓库）
+auto-publish.ps1
+auto-publish.bat
+.auto-publish.lock
+setup-ssh-key.ps1
+setup-ssh-key.bat
+stop-auto-publish.ps1
+stop-auto-publish.bat
