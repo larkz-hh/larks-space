@@ -1052,7 +1052,7 @@ home_top:
   timemode: date #date/updated
   title: 移动开发
   subTitle: Android · Flutter · 日常
-  siteText: larkzhh.com
+  siteText: larkzhh.xyz
   category:
     - name: Android
       path: /categories/Android/
