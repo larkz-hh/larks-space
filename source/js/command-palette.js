@@ -237,5 +237,25 @@
     }
   })
 
+  function ensureFab() {
+    if (document.getElementById('cp-fab') || !document.body) return
+    var fab = document.createElement('button')
+    fab.id = 'cp-fab'
+    fab.className = 'cp-fab'
+    fab.type = 'button'
+    fab.setAttribute('aria-label', '打开搜索')
+    fab.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>'
+    fab.addEventListener('click', open)
+    document.body.appendChild(fab)
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', ensureFab)
+  } else {
+    ensureFab()
+  }
+
+  document.addEventListener('pjax:complete', ensureFab)
+
   window.__openCommandPalette = open
 })()

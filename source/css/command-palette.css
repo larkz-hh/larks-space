@@ -163,6 +163,42 @@
   font-size: 11px;
 }
 
+/* ===== 移动端入口按钮 ===== */
+.cp-fab {
+  position: fixed;
+  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 9998;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #425aef;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(66, 90, 239, 0.4);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cp-fab:active {
+  transform: scale(0.94);
+}
+
+[data-theme="dark"] .cp-fab {
+  background: #5b6ef5;
+  box-shadow: 0 6px 18px rgba(91, 110, 245, 0.35);
+}
+
+@media (max-width: 768px) {
+  .cp-fab {
+    display: flex;
+  }
+}
+
 @media (max-width: 640px) {
   .cp-mask {
     padding-top: 8vh;
