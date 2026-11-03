@@ -141,7 +141,12 @@
       try { localStorage.removeItem(KEY) } catch (e) {}
       card.parentNode.removeChild(card)
     })
-    host.parentNode.insertBefore(card, host)
+    var anchor = host.querySelector('#categoryBar')
+    if (anchor) {
+      host.insertBefore(card, anchor.nextSibling)
+    } else {
+      host.insertBefore(card, host.firstChild)
+    }
   }
 
   function init() {
