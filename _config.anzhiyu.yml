@@ -201,7 +201,7 @@ mainTone:
 
 # wordcount (字数统计)
 wordcount:
-  enable: false
+  enable: true
   post_wordcount: true
   min2read: true
   total_wordcount: true
@@ -1029,10 +1029,10 @@ lazyload:
 # See https://github.com/JLHwung/hexo-offline
 # ---------------
 pwa:
-  enable: false
-  startup_image_enable: true
+  enable: true
+  startup_image_enable: false
   manifest: /manifest.json
-  theme_color: var(--anzhiyu-main)
+  theme_color: "#425AEF"
   mask_icon: /img/siteicon/apple-icon-180.png
   apple_touch_icon: /img/siteicon/apple-icon-180.png
   bookmark_icon: /img/siteicon/apple-icon-180.png
@@ -1254,6 +1254,15 @@ inject:
     # 自定义css
     - <link rel="stylesheet" href="/css/post-tree.css">
     - <link rel="stylesheet" href="/css/custom.css" media="defer" onload="this.media='all'">
+    # PWA service worker 注册
+    - |
+      <script>
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
+      </script>
 
   bottom:
     # 自定义js（目录抽屉、文章页左目录，搜索复用主题全文搜索：内联执行，PJAX 后自动重建）

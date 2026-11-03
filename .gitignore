@@ -12,7 +12,8 @@ public/
 _multiconfig.yml
 themes/
 
-source/img/
+source/img/*
+!source/img/siteicon/
 source/_posts/
 source/_drafts/
 *.bundle
