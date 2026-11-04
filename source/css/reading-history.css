@@ -84,3 +84,10 @@
   color: var(--rh-muted);
   font-size: 12px;
 }
+
+/* 移动端只显示最近 3 条，避免占满一屏 */
+@media (max-width: 768px) {
+  #rh-card .rh-list li:nth-child(n + 4) {
+    display: none;
+  }
+}
