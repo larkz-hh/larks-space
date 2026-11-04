@@ -114,6 +114,9 @@
     })
   }
 
+  var PAGE_SIZE = 3
+  var rhPage = 0
+
   function renderHome() {
     var host = document.getElementById('recent-posts')
     if (!host) return
@@ -121,26 +124,54 @@
     var old = document.getElementById('rh-card')
     if (old) old.parentNode.removeChild(old)
 
-    var recent = read().slice(0, 5)
-    if (!recent.length) return
+    var all = read()
+    if (!all.length) return
 
-    var html = '<div class="rh-head"><span>最近阅读</span><button type="button" class="rh-clear">清空</button></div><ul class="rh-list">'
-    recent.forEach(function (it) {
-      html += '<li><a href="' + it.url + '?' + RESUME_PARAM + '=1">' +
-        '<span class="rh-title">' + esc(it.title) + '</span>' +
-        '<span class="rh-time">' + ago(it.time) + '</span>' +
-        '</a></li>'
-    })
-    html += '</ul>'
+    var totalPages = Math.ceil(all.length / PAGE_SIZE)
+    if (rhPage > totalPages - 1) rhPage = totalPages - 1
+    if (rhPage < 0) rhPage = 0
 
     var card = document.createElement('section')
     card.id = 'rh-card'
     card.className = 'rh-card'
-    card.innerHTML = html
-    card.querySelector('.rh-clear').addEventListener('click', function () {
-      try { localStorage.removeItem(KEY) } catch (e) {}
-      card.parentNode.removeChild(card)
-    })
+
+    function paint() {
+      var pageItems = all.slice(rhPage * PAGE_SIZE, rhPage * PAGE_SIZE + PAGE_SIZE)
+      var html = '<div class="rh-head"><span>最近阅读</span>' +
+        '<button type="button" class="rh-clear">清空</button></div>' +
+        '<ul class="rh-list">'
+      pageItems.forEach(function (it) {
+        html += '<li><a href="' + it.url + '?' + RESUME_PARAM + '=1">' +
+          '<span class="rh-title">' + esc(it.title) + '</span>' +
+          '<span class="rh-time">' + ago(it.time) + '</span>' +
+          '</a></li>'
+      })
+      html += '</ul>'
+      if (totalPages > 1) {
+        html += '<div class="rh-pager">' +
+          '<button type="button" class="rh-prev"' + (rhPage === 0 ? ' disabled' : '') + '>上一页</button>' +
+          '<span class="rh-page">' + (rhPage + 1) + ' / ' + totalPages + '</span>' +
+          '<button type="button" class="rh-next"' + (rhPage >= totalPages - 1 ? ' disabled' : '') + '>下一页</button>' +
+          '</div>'
+      }
+      card.innerHTML = html
+
+      card.querySelector('.rh-clear').addEventListener('click', function () {
+        try { localStorage.removeItem(KEY) } catch (e) {}
+        card.parentNode.removeChild(card)
+      })
+      var prev = card.querySelector('.rh-prev')
+      var next = card.querySelector('.rh-next')
+      if (prev) prev.addEventListener('click', function () {
+        if (rhPage > 0) { rhPage--; paint() }
+      })
+      if (next) next.addEventListener('click', function () {
+        if (rhPage < totalPages - 1) { rhPage++; paint() }
+      })
+    }
+
+    paint()
+
     var anchor = host.querySelector('#categoryBar')
     if (anchor) {
       host.insertBefore(card, anchor.nextSibling)

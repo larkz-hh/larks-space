@@ -85,9 +85,38 @@
   font-size: 12px;
 }
 
-/* 移动端只显示最近 3 条，避免占满一屏 */
-@media (max-width: 768px) {
-  #rh-card .rh-list li:nth-child(n + 4) {
-    display: none;
-  }
+#rh-card .rh-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rh-border);
+  color: var(--rh-muted);
+  font-size: 12px;
+}
+
+#rh-card .rh-pager button {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--rh-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#rh-card .rh-pager button:hover:not(:disabled) {
+  background: var(--rh-hover);
+  color: var(--rh-text);
+}
+
+#rh-card .rh-pager button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+#rh-card .rh-page {
+  flex: none;
 }
