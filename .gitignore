@@ -27,3 +27,6 @@ setup-ssh-key.ps1
 setup-ssh-key.bat
 stop-auto-publish.ps1
 stop-auto-publish.bat
+
+.publish.json
+.publish-state.json
