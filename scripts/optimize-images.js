@@ -49,6 +49,7 @@ hexo.extend.filter.register('after_generate', async () => {
 
       const target = p.replace(/\.(png|jpe?g)$/i, '.webp');
       route.set(target, webp);
+      route.remove(p);
       map.set('/' + p, '/' + target);
       before += buf.length;
       after += webp.length;
