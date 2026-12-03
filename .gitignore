@@ -8,6 +8,7 @@ db.json
 *.log
 node_modules/
 public/
+.vendor-cache/
 .deploy*/
 _multiconfig.yml
 themes/
