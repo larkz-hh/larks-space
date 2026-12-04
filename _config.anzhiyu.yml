@@ -248,7 +248,7 @@ post_copyright:
 
 # Sponsor/reward
 reward:
-  enable: false
+  enable: true
   QR_code:
     - img: /img/qrcode-wechat.png
       link:

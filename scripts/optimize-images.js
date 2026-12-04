@@ -2,6 +2,7 @@
 
 // after_generate 触发时 public 尚未写盘，所有修改经 hexo.route 生效
 
+const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 
@@ -25,6 +26,13 @@ function readRoute(route, p) {
 hexo.extend.filter.register('after_generate', async () => {
   const route = hexo.route;
   const list = route.list();
+
+  // 收款码不入库，缺失时赞赏卡片会空图
+  for (const f of ['img/qrcode-wechat.png', 'img/qrcode-alipay.png']) {
+    if (!fs.existsSync(path.join(hexo.source_dir, f))) {
+      hexo.log.warn(`[optimize-images] 缺少 source/${f}，赞赏二维码无法显示`);
+    }
+  }
 
   // siteicon 与 favicon 系列必须保留 PNG
   const images = list.filter((p) => /\.(png|jpe?g)$/i.test(p));
