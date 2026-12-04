@@ -69,12 +69,12 @@
     buff_bottom: 漫无目的地跑步
   game:
     game_tips: 游戏
-    game_title: 约战：精灵再临
+    game_title: ""
     game_uid:  ヾ(≧▽≦*)o
     game_bg: /img/game.jpg
   comic:
     comic_tips: 追番
-    comic_title: 其实是约战 1-5  
+    comic_title: ""
     comic_list:
       - name: 约会大作战
         href: https://www.bilibili.com/bangumi/play/ss41432?spm_id_from=333.337.0.0

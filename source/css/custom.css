@@ -270,3 +270,7 @@ a.categoryButton.pink {
 [data-theme="light"] #article-container figure.highlight .punctuation {
   color: #096e72;
 }
+
+.author-content-item-title:empty {
+  display: none;
+}
