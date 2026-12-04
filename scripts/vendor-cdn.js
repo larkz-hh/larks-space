@@ -21,22 +21,26 @@ function readRoute(route, p) {
   });
 }
 
-function localPathFor(url) {
+function slugOf(url) {
   const u = new URL(url);
   const ext = path.extname(u.pathname) || '.bin';
-  const hash = crypto.createHash('sha1').update(url).digest('hex').slice(0, 8);
   const slug = path
     .basename(u.pathname, ext)
     .replace(/[^A-Za-z0-9._-]/g, '')
     .slice(0, 40) || 'asset';
-  return { routePath: `libs/${slug}.${hash}${ext}`, cacheFile: `${hash}${ext}` };
+  return { slug, ext };
 }
 
-async function download(url) {
+function hashName(url, content) {
+  const { slug, ext } = slugOf(url);
+  const digest = crypto.createHash('sha1').update(content).digest('hex').slice(0, 8);
+  return `libs/${slug}.${digest}${ext}`;
+}
+
+async function fetchBuffer(url) {
   fs.mkdirSync(CACHE_DIR, { recursive: true });
-  const { routePath, cacheFile } = localPathFor(url);
-  const cached = path.join(CACHE_DIR, cacheFile);
-  if (fs.existsSync(cached)) return { routePath, buffer: fs.readFileSync(cached) };
+  const cacheFile = path.join(CACHE_DIR, crypto.createHash('sha1').update(url).digest('hex'));
+  if (fs.existsSync(cacheFile)) return fs.readFileSync(cacheFile);
 
   const res = await fetch(url, {
     headers: { 'user-agent': 'Mozilla/5.0' },
@@ -44,8 +48,8 @@ async function download(url) {
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const buffer = Buffer.from(await res.arrayBuffer());
-  fs.writeFileSync(cached, buffer);
-  return { routePath, buffer };
+  fs.writeFileSync(cacheFile, buffer);
+  return buffer;
 }
 
 hexo.extend.filter.register('after_generate', async () => {
@@ -59,24 +63,36 @@ hexo.extend.filter.register('after_generate', async () => {
 
   const vendor = async (url, depth) => {
     if (failedUrls.has(url)) return url;
-    if (done.has(url)) return '/' + done.get(url).routePath;
+    if (done.has(url)) return '/' + done.get(url);
     try {
-      const { routePath, buffer } = await download(url);
-      const isCss = routePath.endsWith('.css');
-      const text = isCss ? buffer.toString('utf8') : null;
-      route.set(routePath, buffer);
-      done.set(url, { routePath, buffer });
-      vendored += 1;
+      const buffer = await fetchBuffer(url);
+      let content = buffer;
+      let routePath;
 
-      if (isCss && depth < MAX_DEPTH) {
-        const nested = [...new Set(text.match(REMOTE) || [])];
-        let css = text;
-        for (const inner of nested) {
-          const local = await vendor(inner, depth + 1);
-          css = css.split(inner).join(local);
+      if (/\.css$/i.test(new URL(url).pathname) && depth < MAX_DEPTH) {
+        let css = buffer.toString('utf8');
+        const refs = new Map();
+        for (const m of css.matchAll(/url\((['"]?)([^)'"]+)\1\)/gi)) {
+          const raw = m[2].trim();
+          if (!raw || raw.startsWith('data:') || raw.startsWith('/libs/')) continue;
+          let abs;
+          try { abs = new URL(raw, url).href; } catch { continue; }
+          if (!/^https?:/i.test(abs)) continue;
+          refs.set(raw, abs);
         }
-        if (css !== text) route.set(routePath, css);
+        for (const [raw, abs] of refs) {
+          const local = await vendor(abs, depth + 1);
+          css = css.split(`url(${raw})`).join(`url(${local})`);
+          css = css.split(`url('${raw}')`).join(`url('${local}')`);
+          css = css.split(`url("${raw}")`).join(`url("${local}")`);
+        }
+        content = Buffer.from(css, 'utf8');
       }
+
+      routePath = hashName(url, content);
+      route.set(routePath, content);
+      done.set(url, routePath);
+      vendored += 1;
       return '/' + routePath;
     } catch (err) {
       failedUrls.add(url);
