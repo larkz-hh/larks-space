@@ -43,7 +43,7 @@ hexo.extend.filter.register('after_generate', async () => {
   let failed = 0;
 
   for (const p of images) {
-    if (p.includes('siteicon/') || SKIP_NAME.test(path.basename(p))) continue;
+    if (p.includes('siteicon/') || p.startsWith('og/') || SKIP_NAME.test(path.basename(p))) continue;
 
     try {
       const buf = await readRoute(route, p);
