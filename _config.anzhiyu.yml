@@ -432,7 +432,7 @@ footer:
   owner:
     enable: true
     since: 2026
-  custom_text: '<a href="https://beian.miit.gov.cn/" target="_blank">闽ICP备2026023414号-1</a>&nbsp;&nbsp;<a href="https://beian.mps.gov.cn/#/query/webSearch?code=35063002000156" rel="noreferrer" target="_blank"><img src="/img/备案图标.png" width="16" height="16" style="vertical-align: text-bottom; margin-right: 3px;">闽公网安备35063002000156号</a>'
+  custom_text: '<a href="https://beian.miit.gov.cn/" target="_blank">闽ICP备2026023414号-1</a>&nbsp;&nbsp;<a href="https://beian.mps.gov.cn/#/query/webSearch?code=35063002000156" rel="noreferrer" target="_blank"><img src="/img/备案图标.png" width="16" height="16" style="vertical-align: text-bottom; margin-right: 3px;">闽公网安备35063002000156号</a><br><span style="font-size: 12px; opacity: .7;">本站为个人博客，与 LARK、飞书及字节跳动无任何关联</span>'
   runtime:
     enable: true
     launch_time: 06/28/2026 00:00:00 # 网站上线时间
