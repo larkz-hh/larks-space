@@ -325,3 +325,25 @@ a.categoryButton.pink {
 [data-theme='dark'] #footer-wrap .footer_custom_text a {
   color: var(--anzhiyu-fontcolor);
 }
+
+/* 正文行高统一 */
+#article-container p,
+#article-container li,
+#article-container blockquote {
+  line-height: 1.8;
+}
+
+/* 正文表格：窄屏横向滚动，不撑破布局 */
+#article-container table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* 行内代码比正文略小 */
+#article-container p code,
+#article-container li code,
+#article-container blockquote code {
+  font-size: 0.88em;
+}
