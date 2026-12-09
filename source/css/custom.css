@@ -75,17 +75,29 @@ a.categoryButton.pink {
 /* ========== 正文列表符号配色：跟随正文，白天黑色、夜间白色 ========== */
 /* 无序列表小圆点（主题默认用 --anzhiyu-lighttext，深色模式会变黄） */
 #article-container ul > li:not(.tab)::before {
-  border-color: var(--anzhiyu-fontcolor);
+  width: 0.34em;
+  height: 0.34em;
+  border: none;
+  border-radius: 50%;
+  top: 1.04em;
   background: var(--anzhiyu-fontcolor);
 }
-/* 有序列表数字圆点（主题默认用 --anzhiyu-main，深色模式同样偏黄） */
+/* 有序列表：去掉圆底，改成普通序号 */
 #article-container ol > li::before {
-  background: var(--anzhiyu-fontcolor);
-  color: var(--anzhiyu-background);
+  content: counter(li) ".";
+  width: 1.4em;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  color: var(--anzhiyu-fontcolor);
+  text-align: left;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-top: 0.44em;
 }
 /* 圆点悬停时也保持中性色，不再变主题色 */
 #article-container ul > li:not(.tab):hover::before {
-  border-color: var(--anzhiyu-fontcolor);
   background: var(--anzhiyu-fontcolor);
 }
 
@@ -168,10 +180,10 @@ a.categoryButton.pink {
 
 /* ========== 代码块配色（Night Owl / Night Owl Light 双主题） ========== */
 [data-theme="light"] {
-  --hl-bg: #23262f;
+  --hl-bg: #f6f8fa;
   --hl-color: #403f53;
-  --hlnumber-bg: #23262f;
-  --hlnumber-color: #63798b;
+  --hlnumber-bg: #f6f8fa;
+  --hlnumber-color: #a3a9b8;
 }
 [data-theme="dark"] {
   --hl-bg: #23262f;
@@ -273,4 +285,43 @@ a.categoryButton.pink {
 
 .author-content-item-title:empty {
   display: none;
+}
+
+#article-container strong,
+#article-container b {
+  font-weight: 700;
+  color: #1f2329;
+}
+
+[data-theme='dark'] #article-container strong,
+[data-theme='dark'] #article-container b {
+  color: #ffffff;
+}
+
+/* 文章页顶部：没有 top_img 时的兜底背景，避免白字落在白底上 */
+#page-header.post-bg {
+  background: linear-gradient(135deg, #2b3550 0%, #425aef 100%);
+}
+
+/* 浅色模式下滚动固定的导航：背景是白卡，文字和图标要跟着变深 */
+[data-theme='light'] #page-header.nav-fixed #nav #site-name,
+[data-theme='light'] #page-header.nav-fixed #nav #menus a,
+[data-theme='light'] #page-header.nav-fixed #nav .nav-button,
+[data-theme='light'] #page-header.nav-fixed #nav .nav-button a,
+[data-theme='light'] #page-header.nav-fixed #nav .nav-button i,
+[data-theme='light'] #page-header.nav-fixed #nav #toggle-menu,
+[data-theme='light'] #page-header.nav-fixed #nav #toggle-menu i {
+  color: #3c3f4a;
+}
+
+/* 页脚备案信息：默认颜色太浅，统一跟随正文色 */
+#footer-wrap .footer_custom_text,
+#footer-wrap .footer_custom_text a {
+  color: #4c4f5a;
+  opacity: 1;
+}
+
+[data-theme='dark'] #footer-wrap .footer_custom_text,
+[data-theme='dark'] #footer-wrap .footer_custom_text a {
+  color: var(--anzhiyu-fontcolor);
 }
