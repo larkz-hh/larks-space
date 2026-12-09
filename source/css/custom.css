@@ -398,22 +398,56 @@ a.categoryButton.pink {
   color: var(--anzhiyu-fontcolor);
 }
 
-#article-container .series-nav a,
-#article-container .series-nav a:hover {
-  text-decoration: none !important;
-  border-bottom: none !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-
 /* 正文链接用主题色，和普通文字区分 */
 #article-container a:not(.headerlink) {
-  color: var(--anzhiyu-main);
+  color: var(--anzhiyu-main) !important;
+  border-bottom-color: var(--anzhiyu-main) !important;
 }
 
-.series-list li.is-current a {
+#article-container a:not(.headerlink):hover {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #7186ff !important;
+  border-bottom-color: #7186ff !important;
+}
+
+[data-theme='dark'] #article-container a:not(.headerlink):hover {
+  color: #ffd27a !important;
+  border-bottom-color: #ffd27a !important;
+}
+
+/* 系列导航保持中性色，权重需高于上面的正文链接规则 */
+#article-container .series-nav ol.series-list li a,
+#article-container .series-nav ol.series-list li a:hover {
+  text-decoration: none !important;
+  border-bottom: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--anzhiyu-fontcolor) !important;
+}
+
+#article-container .series-nav ol.series-list li a:hover {
+  color: #000000 !important;
+}
+
+[data-theme='dark'] #article-container .series-nav ol.series-list li a:hover {
+  color: #ffffff !important;
+}
+
+#article-container .series-nav ol.series-list li.is-current a {
   font-weight: 600;
-  color: var(--anzhiyu-main);
+  color: var(--anzhiyu-main) !important;
+}
+
+#article-container .series-nav .series-pager a {
+  color: var(--anzhiyu-secondtext) !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+
+#article-container .series-nav .series-pager a:hover {
+  color: var(--anzhiyu-main) !important;
 }
 
 .series-list li.is-current::after {

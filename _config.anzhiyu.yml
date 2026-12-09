@@ -1257,7 +1257,7 @@ inject:
   head:
     # 自定义css
     - <link rel="stylesheet" href="/css/post-tree.css">
-    - <link rel="stylesheet" href="/css/custom.css" media="defer" onload="this.media='all'">
+    - <link rel="stylesheet" href="/css/custom.css?v=20261209b" media="defer" onload="this.media='all'">
     - <link rel="stylesheet" href="/css/command-palette.css">
     - <link rel="stylesheet" href="/css/tools.css">
     - <link rel="stylesheet" href="/css/reading-history.css">
