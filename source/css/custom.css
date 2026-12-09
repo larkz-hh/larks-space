@@ -347,3 +347,10 @@ a.categoryButton.pink {
 #article-container blockquote code {
   font-size: 0.88em;
 }
+
+/* 上一篇/下一篇标签：主题用浅灰，在白卡上不可见 */
+#pagination .prev-post .label,
+#pagination .next-post .label,
+.relatedPosts > .relatedPosts-list .content .date {
+  color: var(--anzhiyu-secondtext);
+}
