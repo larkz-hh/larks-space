@@ -125,14 +125,14 @@ body.pt-open #pt-mask { opacity: 1; pointer-events: auto; }
   left: 0;
   top: 64px;
   bottom: 0;
-  width: 300px;
+  width: 340px;
   transform: translateX(-100%);
   transition: transform 0.25s ease;
   pointer-events: none;
   overflow-y: auto;
   padding: 0.4rem 0.4rem 1.5rem 1.2rem;
   z-index: 800;
-  font-size: 0.92rem;
+  font-size: 1rem;
   background: transparent;
   scrollbar-width: thin;
 }
@@ -178,12 +178,14 @@ body.pt-open #pt-mask { opacity: 1; pointer-events: auto; }
     transform: translateX(0);
     pointer-events: auto;
   }
-  /* 封面标题文字右移，让出左侧 300px 给目录栏（横幅背景仍全宽） */
+  /* 封面标题文字右移，让出左侧 340px 给目录栏（横幅背景仍全宽） */
   body[data-type="post"] #post-info {
-    left: calc(300px + (100% - 1400px + 3rem) / 2);
+    left: calc(340px + (100% - 1400px + 3rem) / 2);
   }
   body[data-type="post"] .layout {
-    margin-left: 300px;
+    margin-left: 340px;
+    width: calc(100% - 340px);
+    margin-right: 0;
   }
 }
 

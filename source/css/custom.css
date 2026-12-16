@@ -513,4 +513,10 @@ a.categoryButton.pink {
   stroke: rgba(255, 255, 255, 0.18);
 }
 
+/* 导航层级高于左侧目录栏，避免友情链接等下拉被遮挡 */
+#page-header #nav,
+#page-header.nav-fixed #nav {
+  z-index: 1001;
+}
+
 
