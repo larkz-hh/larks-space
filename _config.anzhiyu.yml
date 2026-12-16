@@ -1278,6 +1278,7 @@ inject:
     - <script src="/js/tools.js" defer></script>
     - <script src="/js/reading-history.js" defer></script>
     - <script src="/js/disclaimer.js" defer></script>
+    - <script src="/js/go-up-progress.js" defer></script>
     # 自定义js（目录抽屉、文章页左目录，搜索复用主题全文搜索：内联执行，PJAX 后自动重建）
     - |
       <script>

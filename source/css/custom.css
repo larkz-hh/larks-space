@@ -478,4 +478,39 @@ a.categoryButton.pink {
   color: var(--anzhiyu-main);
 }
 
+/* 返回顶部：圆形按钮 + 阅读进度环 */
+#go-up {
+  position: relative;
+  border-radius: 50% !important;
+  overflow: visible !important;
+}
+
+.go-up-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  pointer-events: none;
+}
+
+.go-up-ring .go-up-track {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.12);
+  stroke-width: 2.5;
+}
+
+.go-up-ring .go-up-bar {
+  fill: none;
+  stroke: var(--anzhiyu-main);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.12s linear;
+}
+
+[data-theme='dark'] .go-up-ring .go-up-track {
+  stroke: rgba(255, 255, 255, 0.18);
+}
+
 
