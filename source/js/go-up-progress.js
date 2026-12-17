@@ -27,6 +27,8 @@
     btn.appendChild(svg);
   }
 
+  var last = -1;
+
   function update() {
     var btn = document.getElementById('go-up');
     if (!btn) return;
@@ -34,8 +36,22 @@
     if (!bar) return;
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
-    var progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    bar.style.setProperty('stroke-dashoffset', String(C * (1 - progress)));
+    var top = window.pageYOffset || doc.scrollTop || document.body.scrollTop || 0;
+    var progress = max > 0 ? Math.min(1, Math.max(0, top / max)) : 0;
+    var offset = C * (1 - progress);
+    if (Math.abs(offset - last) < 0.01) return;
+    last = offset;
+    bar.style.setProperty('stroke-dashoffset', String(offset));
+  }
+
+  var lastTick = 0;
+  function loop(ts) {
+    init();
+    if (!ts || ts - lastTick > 80) {
+      lastTick = ts || 0;
+      update();
+    }
+    window.requestAnimationFrame(loop);
   }
 
   function boot() {
@@ -44,11 +60,15 @@
   }
 
   window.addEventListener('scroll', update, { passive: true });
+  document.addEventListener('scroll', update, { passive: true, capture: true });
   window.addEventListener('resize', update);
+  window.addEventListener('pjax:complete', boot);
+  window.addEventListener('pjax:end', boot);
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
   } else {
     boot();
   }
   setInterval(boot, 1200);
+  window.requestAnimationFrame(loop);
 })();

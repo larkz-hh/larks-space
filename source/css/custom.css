@@ -519,4 +519,58 @@ a.categoryButton.pink {
   z-index: 1001;
 }
 
+/* 沉浸阅读 */
+#immersive-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 40px;
+  z-index: 1003;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, color 0.2s;
+}
+
+#immersive-btn:hover,
+#immersive-btn.is-active {
+  background: var(--anzhiyu-main);
+}
+
+#immersive-btn i {
+  font-size: 14px;
+}
+
+body.immersive #page-header,
+body.immersive #aside-content,
+body.immersive #pt-rail,
+body.immersive .pt-toggle-btn {
+  display: none !important;
+}
+
+body.immersive .layout {
+  margin: 0 auto !important;
+  width: 100% !important;
+  max-width: 1100px !important;
+}
+
+body.immersive #content-inner > div:first-child {
+  width: 100% !important;
+}
+
+@media (max-width: 768px) {
+  #immersive-btn {
+    padding: 8px 10px;
+  }
+}
+
 
