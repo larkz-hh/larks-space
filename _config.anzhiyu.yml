@@ -15,6 +15,8 @@ menu:
   #   相册集: /album/ || anzhiyu-icon-images
   #   小空调: /air-conditioner/ || anzhiyu-icon-fan
 
+  导航: /nav/ || anzhiyu-icon-link
+
   工具:
     工具箱: /tools/
     命令面板: javascript:__openCommandPalette()
@@ -35,6 +37,9 @@ nav:
         - name: 乐乐的博客
           link: https://junbobd.github.io/
           icon: /img/le.jpg
+        - name: Sayble 的博客
+          link: https://sayble.xyz/
+          icon: https://sayble.xyz/wp-content/uploads/2026/02/cropped-%E6%A0%87%E7%AD%BE1-e1772038261597-32x32.png
         # - name: 古老🀄的博客
         #   link: https://yesterdaylz.github.io/
         #   icon: /img/favicon.ico
@@ -1280,6 +1285,7 @@ inject:
     - <script src="/js/disclaimer.js" defer></script>
     - <script src="/js/go-up-progress.js" defer></script>
     - <script src="/js/immersive.js" defer></script>
+    - <script src="/js/site-nav.js" defer></script>
     # 自定义js（目录抽屉、文章页左目录，搜索复用主题全文搜索：内联执行，PJAX 后自动重建）
     - |
       <script>
