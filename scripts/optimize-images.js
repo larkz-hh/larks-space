@@ -7,6 +7,7 @@ const path = require('path');
 const sharp = require('sharp');
 
 const MAX_WIDTH = 1600;
+const WIDTHS = [480, 800, 1200];
 const JPEG_QUALITY = 80;
 const PNG_QUALITY = 90;
 const SKIP_NAME = /^(favicon|apple-icon|android-icon|ms-icon)/i;
@@ -37,6 +38,7 @@ hexo.extend.filter.register('after_generate', async () => {
   // siteicon 与 favicon 系列必须保留 PNG
   const images = list.filter((p) => /\.(png|jpe?g)$/i.test(p));
   const map = new Map();
+  const variants = new Map();
   let before = 0;
   let after = 0;
   let converted = 0;
@@ -47,21 +49,36 @@ hexo.extend.filter.register('after_generate', async () => {
 
     try {
       const buf = await readRoute(route, p);
+      const isPng = /\.png$/i.test(p);
+      const opts = isPng ? { quality: PNG_QUALITY } : { quality: JPEG_QUALITY, effort: 5 };
       const img = sharp(buf).rotate();
       const meta = await img.metadata();
+      const mainWidth = Math.min(meta.width || MAX_WIDTH, MAX_WIDTH);
       const pipe = meta.width && meta.width > MAX_WIDTH ? img.resize({ width: MAX_WIDTH }) : img;
-      const isPng = /\.png$/i.test(p);
-      const webp = await pipe
-        .webp(isPng ? { quality: PNG_QUALITY } : { quality: JPEG_QUALITY, effort: 5 })
-        .toBuffer();
-
+      const webp = await pipe.webp(opts).toBuffer();
       const target = p.replace(/\.(png|jpe?g)$/i, '.webp');
+
       route.set(target, webp);
       route.remove(p);
       map.set('/' + p, '/' + target);
       before += buf.length;
       after += webp.length;
       converted += 1;
+
+      const list = [{ w: mainWidth, url: '/' + target }];
+      for (const w of WIDTHS) {
+        if (w >= mainWidth) continue;
+        const vbuf = await sharp(buf)
+          .rotate()
+          .resize({ width: w })
+          .webp(opts)
+          .toBuffer();
+        const vtarget = target.replace(/\.webp$/i, `.${w}.webp`);
+        route.set(vtarget, vbuf);
+        list.push({ w, url: '/' + vtarget });
+      }
+      list.sort((a, b) => a.w - b.w);
+      variants.set('/' + target, list);
     } catch (err) {
       failed += 1;
       hexo.log.warn(`[optimize-images] ${p} 处理失败: ${err.message}`);
@@ -84,6 +101,31 @@ hexo.extend.filter.register('after_generate', async () => {
         text = text.split(encoded).join(encodeURI(to));
       }
     }
+
+    if (/\.html$/i.test(p)) {
+      text = text.replace(/<img\b[^>]*>/gi, (tag) => {
+        if (/\b(?:srcset|data-srcset)=/i.test(tag)) return tag;
+        const m = tag.match(/\b(data-lazy-src|data-src|src)="([^"]+)"/i);
+        if (!m) return tag;
+        let pathname;
+        try {
+          pathname = decodeURIComponent(new URL(m[2], 'https://example.com').pathname);
+        } catch (err) {
+          return tag;
+        }
+        const list = variants.get(pathname);
+        if (!list || list.length < 2) return tag;
+        const srcset = list.map((v) => `${encodeURI(v.url)} ${v.w}w`).join(', ');
+        const sizes = '(max-width: 768px) 100vw, 800px';
+        const extra =
+          m[1] === 'src'
+            ? ` srcset="${srcset}" sizes="${sizes}"`
+            : ` data-srcset="${srcset}" data-sizes="${sizes}"`;
+        const end = tag.lastIndexOf('>');
+        return tag.slice(0, end) + extra + tag.slice(end);
+      });
+    }
+
     if (text !== original) {
       route.set(p, text);
       rewritten += 1;
