@@ -702,3 +702,25 @@ body.immersive #content-inner > div:first-child {
   }
 }
 
+
+/* 关于页隐藏游戏与追番 */
+#about-page .author-content:has(.game-yuanshen),
+#about-page .author-content:has(.comic-content) {
+  display: none;
+}
+
+#about-page .author-content-item.game-yuanshen,
+#about-page .author-content-item.comic-content {
+  display: none;
+}
+
+/* 关于页隐藏喜欢与音乐偏好 */
+#about-page .author-content:has(.like-technology),
+#about-page .author-content:has(.like-music) {
+  display: none;
+}
+
+#about-page .author-content-item.like-technology,
+#about-page .author-content-item.like-music {
+  display: none;
+}
