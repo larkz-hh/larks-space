@@ -5,7 +5,7 @@
 The sprite sheets under `source/img/kurumi-pet/` are derived from the following project:
 
 - Repository: [Xryanbb/dsh-kurumi-companion](https://github.com/Xryanbb/dsh-kurumi-companion)
-- Files used: `extras/kurumi-skin/animations/{idle,poke,head_pat,hair_ribbon_v3,happy,thinking,working}`, `extras/kurumi-animation/generated/wave-frames-v6`, `extras/kurumi-skin/images/dragging.png`
+- Files used: `extras/kurumi-skin/animations/{idle,poke,head_pat,hair_ribbon_v3,happy,thinking,working}`, `extras/kurumi-animation/generated/wave-frames-v6`, `extras/kurumi-skin/images/{dragging,idle-blink}.png`
 - Changes: transparency bounding boxes unified, frames resized, and repacked into WebP sprite sheets for this site.
 
 The repository's code is MIT licensed (Copyright © 2026 QCYTSN and 2ew1ife). The artwork is covered by a separate notice from that project:
