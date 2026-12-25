@@ -1286,6 +1286,7 @@ inject:
     - <script src="/js/go-up-progress.js" defer></script>
     - <script src="/js/immersive.js" defer></script>
     - <script src="/js/site-nav.js" defer></script>
+    - <script src="/js/kurumi-pet.js?v=20261225" defer></script>
     # 自定义js（目录抽屉、文章页左目录，搜索复用主题全文搜索：内联执行，PJAX 后自动重建）
     - |
       <script>
